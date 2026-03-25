@@ -1,0 +1,33 @@
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+
+# Stripe CLI binary — no subir al repo
+stripe.exe
+stripe
+
+# Logs — no subir
+/storage/logs/*.log
+
+# Entropía de la lámpara — datos sensibles
+/storage/lava/
+
+# Uploads de usuarios
+/storage/app/private/
+/storage/app/public/
+
+# Cache de compilación
+/bootstrap/cache/*.php

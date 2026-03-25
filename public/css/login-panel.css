@@ -1,0 +1,124 @@
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    z-index: 50;
+}
+
+.premium-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* El efecto de brillo pasando (Slight reflection) */
+.premium-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.1), transparent);
+    transition: 0.6s;
+}
+
+.premium-card:hover {
+    border-color: var(--lava-orange);
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px var(--lava-glow);
+}
+
+.premium-card:hover::before {
+    left: 100%;
+}
+
+.lava-text-gradient {
+    background: linear-gradient(to right, #ff4d00, #ffae00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+.input-lava {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: 0.3s;
+    margin-top: 8px;
+}
+
+.input-lava:focus {
+    border-color: var(--lava-orange);
+    background: rgba(255, 77, 0, 0.05);
+}
+
+.lava-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(45deg, var(--lava-red), var(--lava-orange));
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 0, 0.3);
+    transition: 0.3s;
+}
+
+.lava-button:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 6px 20px rgba(255, 77, 0, 0.5);
+}
+
+/* Contenedor del enlace de recuperación */
+.recovery-link-container {
+    text-align: right;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 51, 0, 0.2);
+    padding-top: 8px;
+}
+
+/* El enlace en sí */
+.recovery-link {
+    color: #ff4500;
+    font-size: 10px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 69, 0, 0.4);
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+/* El símbolo '>' */
+.recovery-link .tech-arrow {
+    color: #555;
+    margin-right: 5px;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el ratón */
+.recovery-link:hover {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(255, 69, 0, 0.8);
+    color: #ff6600;
+}
+
+.recovery-link:hover .tech-arrow {
+    color: #ff3300;
+}
+
+/* Input con error de validación */
+.input-error {
+    border-color: rgba(255, 51, 0, 0.6) !important;
+    box-shadow: 0 0 8px rgba(255, 51, 0, 0.15) !important;
+}

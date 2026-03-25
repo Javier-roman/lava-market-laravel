@@ -1,0 +1,509 @@
+/* ==========================================
+   NEXUS_SYSTEM_STYLING // LAVA_ENGINE_v6.0
+   ========================================== */
+
+/* --- CAPAS DE INTERFAZ (UI_LAYERS) --- */
+/* Limpieza Global para eliminar bordes blancos */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Crucial: Evita que aparezca la barra de scroll horizontal */
+    overflow-x: hidden; 
+    background-color: black; /* Asegura el fondo negro por defecto */
+}
+.ui-layer {
+    pointer-events: none; /* La capa base no bloquea el canvas */
+}
+
+/* Navegación Superior */
+.custom-nav {
+    background: linear-gradient(to bottom, 
+        rgba(0, 0, 0, 0.9) 0%, 
+        rgba(0, 0, 0, 0.5) 50%, 
+        transparent 100%
+    );
+    border-bottom: 1px solid rgba(255, 77, 0, 0.1);
+    z-index: 50; 
+    pointer-events: none !important; /* El fondo no bloquea, solo sus hijos */
+}
+
+.custom-nav > div {
+    pointer-events: auto !important; /* Los botones y contadores sí responden */
+}
+
+/* --- PANEL DE INFORMACIÓN (INFO_NODE) --- */
+
+#info-panel {
+    position: absolute;
+    top: 320px; 
+    left: 100px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    border-left: 3px solid #ff4d00;
+    border-top: 1px solid rgba(255, 77, 0, 0.3);
+    z-index: 100; /* Por encima de la navegación superior */
+    pointer-events: none; /* No bloquea el ratón si no hay nada clicable */
+}
+
+#info-panel.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto; /* Se activa la interacción al aparecer */
+}
+
+#p-desc {
+    text-shadow: 0 0 15px rgba(255, 77, 0, 0.3);
+    border-left: 4px solid #ff4d00;
+    padding-left: 25px;
+    color: white;
+}
+
+/* Botón Retorno y Acciones del Panel */
+.exit-button {
+    background: rgba(255, 77, 0, 0.2); 
+    border: 1px solid #ff4d00;
+    color: #ff4d00;
+    padding: 6px 16px;
+    font-size: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0% 30%);
+    box-shadow: 0 0 10px rgba(255, 77, 0, 0.2);
+    position: relative;
+    z-index: 110; /* Asegura que no lo tape el contador de nodes */
+    margin-top: 15px;
+}
+
+.exit-button:hover {
+    background: #ff4d00;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 77, 0, 0.6);
+    transform: scale(1.05);
+}
+
+/* --- ELEMENTOS DE CABECERA (SYSTEM_UI) --- */
+
+.system-id {
+    color: #ff4d00;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.8em;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 77, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.system-status {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 7px;
+    letter-spacing: 0.4em;
+    font-family: monospace;
+    margin-top: 4px;
+}
+
+.node-counter {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.nodes-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+/* --- SISTEMA DE CARRITO (DATA_BUFFER) --- */
+
+#cart-panel {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+    border-left: 1px solid #ff4d00;
+    z-index: 200; /* Capa superior absoluta */
+}
+
+#cart-panel.open {
+    transform: translateX(0);
+}
+
+.cart-item {
+    background: rgba(255, 77, 0, 0.03);
+    border: 1px solid rgba(255, 77, 0, 0.1);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.item-info h4 {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.item-info span {
+    color: #ff4d00;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.remove-btn {
+    background: #1a0000; 
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 6px 12px;
+    font-size: 9px;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
+}
+
+.remove-btn:hover {
+    background: #ff0000;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+}
+
+/* --- HUD DE ESCANEO (SCAN_LABEL) --- */
+
+.node-label-hud {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(255, 77, 0, 0.1);
+    border-left: 2px solid #ff4d00;
+    color: white;
+    padding: 4px 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 300; /* Por encima de todo para el seguimiento */
+    display: none;
+    backdrop-filter: blur(4px);
+    box-shadow: -10px 0 20px rgba(255, 77, 0, 0.2);
+}
+
+.node-label-hud.active {
+    display: block;
+    animation: hud-flicker 0.3s ease-out;
+}
+
+/* --- ANIMACIONES --- */
+
+@keyframes textReveal {
+    0% { opacity: 0; filter: brightness(5); }
+    10% { opacity: 1; filter: brightness(1); }
+    15% { opacity: 0.5; }
+    20% { opacity: 1; }
+}
+
+@keyframes hud-flicker {
+    0% { opacity: 0; transform: translateX(-10px); }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+
+/* --- NUEVA ESTRUCTURA DEL PANEL (ANTI-ZOOM) --- */
+
+#cart-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important; /* Ocupa el alto de la pantalla */
+    width: 480px !important; /* Un poco más ancho ayuda a ganar espacio vertical */
+    max-width: 95vw;
+    padding: 30px !important; /* Reducimos padding global para ganar aire */
+}
+
+/* La lista de productos es la única que tiene permiso para crecer y tener scroll */
+#cart-items {
+    flex: 1 1 auto !important; /* Crece para ocupar el espacio central */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto !important; /* Solo esta parte hace scroll */
+    margin: 20px 0;
+    padding-right: 5px;
+}
+
+/* El bloque de pago se queda FIJO abajo */
+.cart-footer-static {
+    flex: 0 0 auto !important; /* No se encoge, se queda bloqueado abajo */
+    border-top: 1px solid rgba(255, 77, 0, 0.2);
+    padding-top: 20px;
+    background: linear-gradient(to top, black, transparent);
+}
+
+/* --- TARJETAS DE PRODUCTO MÁS COMPACTAS --- */
+
+.cart-item-wrapper {
+    flex-shrink: 0 !important;
+    min-height: 80px !important; /* Reducido de 100px para que quepan más */
+    width: 100%;
+    background: rgba(255, 77, 0, 0.05) !important;
+    border: 1px solid rgba(255, 77, 0, 0.2) !important;
+    padding: 15px 20px !important; /* Más horizontal, menos vertical */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+/* --- FORMULARIO DE PAGO COMPACTO --- */
+
+#card-element {
+    width: 100%;
+    min-height: 45px; /* Más compacto */
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid #ff4d00 !important;
+    margin: 15px 0 !important;
+}
+
+#stripe-container {
+    display: block !important;
+    min-height: auto; /* Quitamos el min-height de 200px que te robaba espacio */
+}
+
+#finalize-sale {
+    height: 50px !important;
+    margin-top: 10px !important;
+    width: 100%;
+}
+
+/* Scrollbar minimalista para que no ocupe espacio visual */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #ff4d00;
+}
+
+        #info-panel { opacity: 0; pointer-events: none; visibility: hidden; }
+        #info-panel.active { opacity: 1; pointer-events: auto; visibility: visible; }
+        #card-element { min-height: 40px; }
+
+/* --- SUCCESS_SCREEN_MODULE --- */
+
+.success-screen {
+    min-height: 100vh;
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.2;
+    pointer-events: none;
+    background-image: 
+        linear-gradient(#ff4d00 1px, transparent 1px), 
+        linear-gradient(90deg, #ff4d00 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.success-container {
+    z-index: 10;
+    text-align: center;
+    max-width: 32rem;
+    width: 100%;
+}
+
+/* Icono y Animación Ping */
+.success-icon-wrapper {
+    position: relative;
+    width: 7rem;
+    height: 7rem;
+    margin: 0 auto 2.5rem;
+}
+
+.success-ping {
+    position: absolute;
+    inset: 0;
+    border: 4px solid #ff4d00;
+    border-radius: 9999px;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    opacity: 0.2;
+}
+
+.success-icon-center {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ff4d00;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    box-shadow: 0 0 50px rgba(255, 77, 0, 0.4);
+}
+
+.success-svg {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: #ff4d00;
+}
+
+/* Títulos y Status */
+.success-title {
+    color: #ff4d00;
+    font-size: 2.25rem;
+    font-weight: 900;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.success-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.status-line {
+    height: 1px;
+    width: 3rem;
+    background-color: rgba(255, 77, 0, 0.3);
+}
+
+.status-text {
+    color: rgba(255, 255, 255, 0.4);
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+}
+
+/* Caja de Mensaje y Esquinas Cyberpunk */
+.success-message-box {
+    background-color: black;
+    border: 1px solid rgba(255, 77, 0, 0.3);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.success-message-box [class^="corner-"] {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: #ff4d00;
+}
+
+.corner-tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.corner-tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.corner-bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.corner-br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+
+.message-text {
+    color: white;
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    line-height: 1.625;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* Botones e Info Final */
+.btn-nexus-main {
+    display: block;
+    width: 100%;
+    padding: 1rem 0;
+    background-color: #ff4d00;
+    color: black;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    transition: all 0.5s;
+    box-shadow: 0 0 30px rgba(255, 77, 0, 0.2);
+}
+
+.btn-nexus-main:hover {
+    background-color: white;
+}
+
+.system-id {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+}
+
+@keyframes ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* --- NOTIFICACIÓN DE SISTEMA (Factura) --- */
+
+.system-notification {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+    padding: 10px;
+    background: rgba(255, 77, 0, 0.03);
+    border-radius: 4px;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #ff4d00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4d00;
+    animation: simple-pulse 1.5s infinite;
+}
+
+.notif-text {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    max-width: 300px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+@keyframes simple-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.success-screen {
+    min-height: 100vh;
+    width: 100%; /* Ocupa el 100% del ancho disponible */
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Reducimos el padding para que en móviles no empuje hacia afuera */
+    padding: 1rem; 
+    position: relative;
+    overflow: hidden; /* Asegura que la rejilla de fondo no se salga */
+}

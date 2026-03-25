@@ -1,0 +1,117 @@
+:root {
+    --lava-orange: #ff4d00;
+    --lava-red: #8b0000;
+    --deep-space: #050505;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+body {
+    background-color: var(--deep-space);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 77, 0, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.08) 0%, transparent 40%);
+}
+
+.lava-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 77, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lava-card:hover {
+    border-color: var(--lava-orange);
+    box-shadow: 0 0 30px rgba(255, 77, 0, 0.15);
+    transform: translateY(-10px);
+}
+
+.lava-text-gradient {
+    background: linear-gradient(to right, #ff4d00, #ffae00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lava-button {
+    background: linear-gradient(45deg, var(--lava-red), var(--lava-orange));
+    box-shadow: 0 4px 15px rgba(255, 77, 0, 0.3);
+    border: none;
+}
+
+.lava-button:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 6px 20px rgba(255, 77, 0, 0.5);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700&display=swap');
+
+:root {
+    --lava: #ff4d00;
+    --lava-glow: rgba(255, 77, 0, 0.4);
+    --bg-dark: #020205;
+}
+
+body {
+    background: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* El fondo animado de lava sutil */
+.lava-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% -20%, #2b1000, transparent);
+    z-index: -1;
+}
+
+/* Tarjeta Nivel Pro */
+.premium-card {
+    background: rgba(15, 15, 20, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.premium-card:hover::before {
+    left: 100%;
+}
+
+.premium-card:hover {
+    border-color: var(--lava);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px var(--lava-glow);
+}
+
+.orbitron { font-family: 'Orbitron', sans-serif; }
+
+#lava-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    filter: blur(60px); /* Aumentado de 30px a 60px para suavizar */
+    opacity: 0.3; /* Bajado de 0.6 a 0.3 para reducir brillo */
+    background: #000; /* Fondo negro puro */
+}
+
+.lava-bg {
+    background: radial-gradient(circle at center, #1a0500 0%, #020205 100%);
+    z-index: -3;
+}
+

@@ -1,0 +1,451 @@
+/* ═══════════════════════════════════════════════════════
+   LAVA_TERMINAL CSS v3.0 — Alpine.js reactive edition
+   ═══════════════════════════════════════════════════════ */
+
+/* ── BASE ─────────────────────────────────────────────── */
+.terminal-body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#nexus-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────── */
+.terminal-layout {
+    display: flex;
+    height: calc(100vh - 32px); /* Deja espacio para el statusbar */
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(20px);
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────── */
+.terminal-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255, 77, 0, 0.15);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: rgba(3, 3, 3, 0.7);
+    position: relative;
+    z-index: 100;
+}
+
+.sidebar-item {
+    padding: 0.85rem 1.2rem;
+    font-size: 10px;
+    color: #aaa;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: block;
+    position: relative;
+    z-index: 101;
+    background: none;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    color: #ff4d00;
+    border-color: rgba(255, 77, 0, 0.35);
+    background: rgba(255, 77, 0, 0.07);
+    padding-left: 1.6rem;
+    text-shadow: 0 0 8px rgba(255, 77, 0, 0.4);
+}
+
+/* ── CONTENT ─────────────────────────────────────────── */
+.terminal-content {
+    flex-grow: 1;
+    padding: 3rem 4rem;
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+
+.terminal-title {
+    font-size: 1.1rem;
+    color: #ff4d00;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 2rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 77, 0, 0.25);
+    min-height: 2.5rem;
+}
+
+/* ── CURSOR PARPADEANTE ──────────────────────────────── */
+.cursor-blink {
+    display: inline-block;
+    color: #ff4d00;
+    animation: blink 1s step-end infinite;
+    font-weight: 900;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/* ── FOCUS STYLE EN INPUTS ───────────────────────────── */
+.lava-focus:focus {
+    border-color: rgba(255, 77, 0, 0.6) !important;
+    box-shadow: 0 0 12px rgba(255, 77, 0, 0.15), inset 0 0 6px rgba(255, 77, 0, 0.05);
+    outline: none;
+}
+
+/* ── FORMULARIOS ─────────────────────────────────────── */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.terminal-label {
+    display: block;
+    font-size: 9px;
+    color: #ff4d00;
+    margin-bottom: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.terminal-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.9rem 1rem;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.terminal-input::placeholder {
+    color: #444;
+}
+
+.password-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* ── BOTÓN LAVA ──────────────────────────────────────── */
+.btn-lava {
+    background: #ff4d00;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: inline-block;
+}
+
+.btn-lava:hover:not(:disabled) {
+    background: #ff6a2b;
+    transform: translateY(-1px);
+}
+
+.btn-lava:disabled,
+.btn-lava-loading {
+    opacity: 0.5;
+    cursor: not-allowed;
+    animation: pulse-opacity 1s ease infinite;
+}
+
+@keyframes pulse-opacity {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 0.8; }
+}
+
+/* ── TOAST SYSTEM ────────────────────────────────────── */
+.toast-terminal {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    backdrop-filter: blur(8px);
+}
+
+.toast-success {
+    background: rgba(0, 255, 0, 0.08);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    color: #00ff00;
+}
+
+.toast-error {
+    background: rgba(255, 0, 0, 0.08);
+    border: 1px solid rgba(255, 0, 0, 0.4);
+    color: #ff4444;
+}
+
+.toast-prefix {
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+/* ── GLITCH EN ERRORES ───────────────────────────────── */
+.glitch {
+    animation: glitch-anim 0.4s steps(2) 3;
+}
+
+@keyframes glitch-anim {
+    0%   { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; transform: translateX(0); }
+    25%  { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; transform: translateX(-2px); }
+    50%  { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; transform: translateX(2px); }
+    75%  { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; transform: translateX(-1px); }
+    100% { text-shadow: none; transform: translateX(0); }
+}
+
+/* ── STATUSBAR DEL SISTEMA (parte inferior) ──────────── */
+.system-statusbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    background: rgba(5, 5, 5, 0.95);
+    border-top: 1px solid rgba(255, 77, 0, 0.12);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    gap: 2rem;
+    z-index: 200;
+    backdrop-filter: blur(8px);
+}
+
+.sb-item {
+    font-size: 8px;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sb-item span {
+    color: #ff4d00;
+}
+
+.sb-dot {
+    width: 5px;
+    height: 5px;
+    background: #00ff00;
+    border-radius: 50%;
+    animation: blink 2s ease infinite;
+    flex-shrink: 0;
+}
+
+/* ── SEPARADOR DE SECCIÓN ────────────────────────────── */
+.section-divider {
+    margin: 2.5rem 0 1.5rem;
+    border-top: 1px solid rgba(255, 77, 0, 0.2);
+    position: relative;
+}
+
+.section-divider span {
+    position: absolute;
+    top: -9px;
+    left: 0;
+    background: #000;
+    padding: 0 10px;
+    color: #ff4d00;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ── VAULT GRID ──────────────────────────────────────── */
+.assets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.asset-card {
+    border: 1px solid #2a2a2a;
+    padding: 1.5rem;
+    background: rgba(255, 77, 0, 0.02);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.asset-card:hover {
+    border-color: rgba(255, 77, 0, 0.4);
+    background: rgba(255, 77, 0, 0.04);
+}
+
+.asset-id {
+    color: #ff4d00;
+    font-size: 9px;
+    display: block;
+    margin-bottom: 0.5rem;
+    letter-spacing: 3px;
+}
+
+.asset-name {
+    margin: 0 0 0.4rem 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #ddd;
+}
+
+.asset-status {
+    font-size: 9px;
+    color: #00ff00;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* ── TABLAS ──────────────────────────────────────────── */
+.terminal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.terminal-table th {
+    color: #ff4d00;
+    text-align: left;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 0.8rem 1rem;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.terminal-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #1a1a1a;
+    color: #888;
+}
+
+.terminal-table tr:hover td {
+    background: rgba(255, 77, 0, 0.04);
+    color: #bbb;
+}
+
+.status-success { color: #00ff00 !important; }
+
+.table-empty {
+    text-align: center;
+    padding: 2.5rem !important;
+    color: #555 !important;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+/* ── ALERT / INFO ────────────────────────────────────── */
+.terminal-alert {
+    color: #666;
+    padding: 2rem 0;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+/* ── REFRESH BUTTON ──────────────────────────────────── */
+.refreshing {
+    animation: pulse-opacity 0.5s ease infinite;
+}
+
+/* ── SCROLLBAR MINIMAL ───────────────────────────────── */
+.terminal-content::-webkit-scrollbar { width: 3px; }
+.terminal-content::-webkit-scrollbar-track { background: transparent; }
+.terminal-content::-webkit-scrollbar-thumb { background: rgba(255, 77, 0, 0.3); }
+
+/* ── SCANLINE CRT ────────────────────────────────────── */
+.terminal-body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.04) 2px,
+        rgba(0, 0, 0, 0.04) 4px
+    );
+}
+
+.scanline-sweep {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    right: 0;
+    height: 40%;
+    z-index: 9998;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(255, 77, 0, 0.015) 50%,
+        transparent 100%
+    );
+    animation: scanline-move 8s linear infinite;
+}
+
+@keyframes scanline-move {
+    0%   { top: -40%; }
+    100% { top: 100%; }
+}
+
+/* ── TAB CHANGE FLASH ────────────────────────────────── */
+.tab-flash {
+    animation: tab-flash-anim 0.25s ease-out;
+}
+
+@keyframes tab-flash-anim {
+    0%   { opacity: 0.3; filter: brightness(2); }
+    100% { opacity: 1;   filter: brightness(1); }
+}
+
+/* ── INPUT SCAN EFFECT ───────────────────────────────── */
+.terminal-input {
+    position: relative;
+}
+
+.input-scanning {
+    animation: input-scan 0.4s ease-out;
+}
+
+@keyframes input-scan {
+    0%   { box-shadow: 0 -2px 0 var(--orange, #ff4d00) inset, 0 0 0 rgba(255,77,0,0); }
+    50%  { box-shadow: 0 -2px 0 var(--orange, #ff4d00) inset, 0 0 12px rgba(255,77,0,0.2); }
+    100% { box-shadow: 0 0 0 transparent inset, 0 0 0 rgba(255,77,0,0); }
+}

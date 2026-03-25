@@ -1,0 +1,63 @@
+/* public/css/marketplace-portal.css */
+
+.portal-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 0;
+    width: 100%;
+}
+
+.btn-lava-core {
+    position: relative;
+    padding: 25px 60px;
+    background: #000;
+    color: #ff4d00;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid #ff4d00;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 20px rgba(255, 77, 0, 0.2),
+                inset 0 0 10px rgba(255, 77, 0, 0.2);
+    overflow: hidden;
+}
+
+.btn-lava-core:hover {
+    color: #fff;
+    background: #ff4d00;
+    box-shadow: 0 0 80px rgba(255, 77, 0, 0.6),
+                0 0 30px rgba(255, 77, 0, 0.4);
+    transform: scale(1.1);
+}
+
+/* Efecto de brillo de lava pasando por detrás */
+.btn-lava-core::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,77,0,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.btn-lava-core:hover::after {
+    opacity: 1;
+}
+
+/* Animación de parpadeo suave */
+.lava-pulse {
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 20px rgba(255, 77, 0, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(255, 77, 0, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(255, 77, 0, 0.2); }
+}

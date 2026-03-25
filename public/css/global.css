@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700&display=swap');
+
+:root {
+    --lava-orange: #ff4d00;
+    --lava-red: #8b0000;
+    --deep-space: #020205;
+    --lava-glow: rgba(255, 77, 0, 0.2);
+    --glass: rgba(15, 15, 20, 0.7);
+}
+
+body {
+    background-color: var(--deep-space);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Los dos gradientes radiales de tu ejemplo */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 77, 0, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.08) 0%, transparent 40%);
+}
+
+.orbitron { font-family: 'Orbitron', sans-serif; }

@@ -1,0 +1,29 @@
+#lava-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    filter: blur(40px); /* Un término medio para que se vean esferas */
+    opacity: 0.5;
+    background: #000000; /* Forzamos negro total de fondo */
+}
+.scanline {
+    width: 100%;
+    height: 3px;
+    position: fixed;
+    top: -10px;
+    left: 0;
+    background: linear-gradient(to right, transparent, var(--lava-orange), transparent);
+    box-shadow: 0 0 15px var(--lava-orange);
+    z-index: 10;
+    opacity: 0.1; /* Muy sutil */
+    pointer-events: none;
+    animation: scan-move 6s linear infinite;
+}
+
+@keyframes scan-move {
+    0% { top: -10px; }
+    100% { top: 100vh; }
+}

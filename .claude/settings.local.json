@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan:*)",
+      "Bash(composer show:*)",
+      "Bash(echo \"=== ->product_id ===\")",
+      "Bash(php artisan tinker --execute=\":*)",
+      "Bash(find 'C:\\\\Users\\\\javie\\\\Desktop\\\\Market Place\\\\mi-catalogo\\\\resources\\\\views' -name profile*)"
+    ]
+  }
+}

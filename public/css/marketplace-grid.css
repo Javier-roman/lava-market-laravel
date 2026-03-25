@@ -1,0 +1,82 @@
+/* public/css/lava-market-v2.css */
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nodes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.node-item {
+    position: relative;
+    background: rgba(10, 10, 10, 0.4);
+    border-left: 2px solid rgba(255, 77, 0, 0.2);
+    padding: 40px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.node-item:hover {
+    background: rgba(255, 77, 0, 0.05);
+    border-left: 2px solid #ff4d00;
+    padding-left: 60px; /* Desplazamiento interactivo */
+}
+
+/* Efecto de escaneo láser al pasar el ratón */
+.node-scanner {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.node-item:hover .node-scanner {
+    left: 100%;
+}
+
+.category-link {
+    color: #444;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-link:hover, .category-link.active {
+    color: #ff4d00;
+}
+
+.deploy-action {
+    position: relative;
+    padding: 10px 20px;
+    border: 1px solid #ff4d00;
+    background: transparent;
+    color: #ff4d00;
+    font-size: 10px;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.deploy-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: #ff4d00;
+    transition: 0.3s;
+}
+
+.deploy-action:hover .deploy-progress {
+    width: 100%;
+}

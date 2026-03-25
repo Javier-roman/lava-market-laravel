@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════
+   LAVA_AUTH_SHARED — Estilos comunes para todas las vistas auth
+   login / register / forgot / reset / verify-email
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── CONTENEDOR GLOBAL ──────────────────────────────────── */
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    z-index: 50;
+    /* El body de global.css ya centra con flex */
+}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.premium-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.premium-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.08), transparent);
+    transition: 0.6s;
+}
+
+.premium-card:hover {
+    border-color: rgba(255, 77, 0, 0.3);
+}
+
+.premium-card:hover::before {
+    left: 100%;
+}
+
+/* ── HEADER DEL CARD ─────────────────────────────────────── */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    background: linear-gradient(to right, #ff4d00, #ffae00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    color: #555;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ── ALERTAS (éxito / error) ─────────────────────────────── */
+.alert-lava {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.6;
+    word-break: break-word;
+    box-sizing: border-box;
+}
+
+.alert-lava-error {
+    background: rgba(255, 51, 0, 0.06);
+    border: 1px solid rgba(255, 51, 0, 0.3);
+    color: #ff4d00;
+}
+
+.alert-lava-success {
+    background: rgba(0, 255, 0, 0.04);
+    border: 1px solid rgba(0, 255, 0, 0.2);
+    color: #00cc44;
+}
+
+.alert-lava div,
+.alert-lava p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.alert-lava div + div {
+    margin-top: 4px;
+}
+
+/* ── INPUTS ──────────────────────────────────────────────── */
+.input-group {
+    margin-bottom: 0;
+}
+
+.label-tech {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    color: #ff4d00;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.input-lava {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    margin-top: 6px;
+}
+
+.input-lava:focus {
+    border-color: rgba(255, 77, 0, 0.5);
+    box-shadow: 0 0 10px rgba(255, 77, 0, 0.1);
+    background: rgba(255, 77, 0, 0.03);
+}
+
+.input-lava:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.input-lava::placeholder {
+    color: #222;
+    font-size: 10px;
+}
+
+.input-error {
+    border-color: rgba(255, 51, 0, 0.5) !important;
+}
+
+/* ── BOTÓN PRINCIPAL ─────────────────────────────────────── */
+.lava-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg, #8b0000, #ff4d00);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 0, 0.2);
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.lava-button:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 6px 20px rgba(255, 77, 0, 0.4);
+}
+
+/* ── LINK DE RECUPERACIÓN ────────────────────────────────── */
+.recovery-link-container {
+    text-align: right;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 51, 0, 0.15);
+    padding-top: 8px;
+}
+
+.recovery-link {
+    color: #ff4500;
+    font-size: 9px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    font-weight: bold;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.recovery-link:hover {
+    opacity: 1;
+    color: #ff6600;
+}
+
+.recovery-link .tech-arrow {
+    color: #555;
+    margin-right: 4px;
+}
+
+/* ── FOOTER DE CARD ──────────────────────────────────────── */
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.auth-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-footer-center {
+    text-align: center;
+}
+
+.auth-meta {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 7px;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.auth-link {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    color: #888;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+    color: #ff4d00;
+}
+
+/* ── TEXTO DESCRIPTIVO (párrafos en cards) ───────────────── */
+.auth-description {
+    font-family: 'Inter', 'Orbitron', sans-serif;
+    font-size: 11px;
+    color: #888;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* ── INFO BOX (cuadro naranja de info) ───────────────────── */
+.auth-info-box {
+    border: 1px solid rgba(255, 77, 0, 0.2);
+    background: rgba(255, 77, 0, 0.02);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.auth-info-box-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    color: #ff4d00;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 12px 0;
+    display: block;
+}
